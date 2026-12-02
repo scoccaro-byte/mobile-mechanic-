@@ -1,6 +1,6 @@
-# H&S Mobile Mechanic Service website
+# Wasatch Back Mobile Mechanic website
 
-Single-page site for a mobile mechanic serving Park City and Heber, Utah.
+Single-page site for Wasatch Back Mobile Mechanic, a mobile mechanic serving Park City and Heber, Utah.
 Hosted on GitHub Pages at https://wasatchbackmobilemechanic.com.
 
 - `index.html`: the whole site (HTML, CSS and a little JavaScript).
