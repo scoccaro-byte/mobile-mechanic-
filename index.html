@@ -257,6 +257,7 @@ footer b{color:#fff}
    <label class="full">What's going on? <small>Optional</small><textarea id="msg" name="message" placeholder="Squealing when I brake, started last week."></textarea></label>
    <div class="full"><button class="btn call" type="submit">Send request</button></div>
    <p class="ok full" id="ok" role="status" aria-live="polite"></p>
+   <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
    <p class="note full">We only use your details to contact you about this visit.</p>
   </form>
  </div>
@@ -265,7 +266,7 @@ footer b{color:#fff}
 <footer>
  <div class="wrap">
   <span><b>Wasatch Back Mobile Mechanic</b> · Park City and Heber, Utah</span>
-  <span>(435) 962-2000 · Open 9 AM to 5 PM, 7 days</span>
+  <span>(435) 962-2000 · <a href="mailto:wasatchmobilemechanic@gmail.com">wasatchmobilemechanic@gmail.com</a> · Open 9 AM to 5 PM, 7 days</span>
  </div>
 </footer>
 
@@ -287,14 +288,28 @@ footer b{color:#fff}
  day.min=`${n.getFullYear()}-${pad(n.getMonth()+1)}-${pad(n.getDate())}`;
 
  const f=document.getElementById('f'),ok=document.getElementById('ok');
- f.addEventListener('submit',e=>{
+ const FORM_ENDPOINT='https://formsubmit.co/ajax/wasatchmobilemechanic@gmail.com';
+ const btn=f.querySelector('button[type=submit]');
+ f.addEventListener('submit',async e=>{
   e.preventDefault();
   const missing=[...f.querySelectorAll('[required]')].filter(i=>!i.value.trim());
   f.querySelectorAll('[required]').forEach(i=>i.setAttribute('aria-invalid',missing.includes(i)));
   ok.classList.add('show');
   if(missing.length){ok.textContent='Please fill in your name, phone, vehicle and location.';missing[0].focus();return}
-  // FORM_ENDPOINT: set this once the business Gmail exists (e.g. a Formspree form URL).
-  ok.textContent='Preview only: this form is not connected to an inbox yet, so nothing was sent. Please call (435) 962-2000.';
+  const data=Object.fromEntries(new FormData(f));
+  if(data._honey)return;
+  data._subject='New visit request: '+data.service+' ('+data.name+')';
+  data._template='table';
+  btn.disabled=true;btn.textContent='Sending...';ok.textContent='';
+  try{
+   const r=await fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});
+   const j=await r.json().catch(()=>({}));
+   if(!r.ok||j.success===false||j.success==='false')throw new Error(j.message||'send failed');
+   ok.textContent='Thanks! Your request was sent. We\'ll call you soon to confirm a time and price.';
+   f.reset();
+  }catch(err){
+   ok.textContent='Sorry, your request could not be sent. Please call or text (435) 962-2000.';
+  }finally{btn.disabled=false;btn.textContent='Send request'}
  });
 }
 </script>
