@@ -302,10 +302,11 @@ footer b{color:#fff}
   if(data._honey)return;
   data._subject='New visit request: '+data.service+' ('+data.name+')';
   data._template='table';
-  btn.disabled=true;btn.textContent='Sending...';ok.textContent='';
+  btn.disabled=true;btn.textContent='Sending...';ok.textContent='Sending your request. This can take up to a minute, please keep this page open.';
   try{
-   const r=await fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});
-   const j=await r.json().catch(()=>({}));
+   const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),90000);
+   const r=await fetch(FORM_ENDPOINT,{signal:ctl.signal,method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});
+   clearTimeout(tm);const j=await r.json().catch(()=>({}));
    if(!r.ok||j.success===false||j.success==='false')throw new Error(j.message||'send failed');
    ok.textContent='Thanks! Your request was sent. We\'ll call you soon to confirm a time and price.';
    f.reset();
