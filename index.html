@@ -259,7 +259,7 @@ footer b{color:#fff}
    <label class="full">What's going on? <small>Optional</small><textarea id="msg" name="message" placeholder="Squealing when I brake, started last week."></textarea></label>
    <div class="full"><button class="btn call" type="submit">Send request</button></div>
    <p class="ok full" id="ok" role="status" aria-live="polite"></p>
-   <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+   <input type="text" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
    <p class="note full">We only use your details to contact you about this visit.</p>
   </form>
  </div>
@@ -290,7 +290,8 @@ footer b{color:#fff}
  day.min=`${n.getFullYear()}-${pad(n.getMonth()+1)}-${pad(n.getDate())}`;
 
  const f=document.getElementById('f'),ok=document.getElementById('ok');
- const FORM_ENDPOINT='https://formsubmit.co/ajax/wasatchmobilemechanic@gmail.com';
+ const FORM_ENDPOINT='https://api.web3forms.com/submit';
+ const ACCESS_KEY='b844bbd7-71ab-4bb2-b6ba-a71af65dd221';
  const btn=f.querySelector('button[type=submit]');
  f.addEventListener('submit',async e=>{
   e.preventDefault();
@@ -299,15 +300,16 @@ footer b{color:#fff}
   ok.classList.add('show');
   if(missing.length){ok.textContent='Please fill in your name, phone, vehicle and location.';missing[0].focus();return}
   const data=Object.fromEntries(new FormData(f));
-  if(data._honey)return;
-  data._subject='New visit request: '+data.service+' ('+data.name+')';
-  data._template='table';
-  btn.disabled=true;btn.textContent='Sending...';ok.textContent='Sending your request. This can take up to a minute, please keep this page open.';
+  if(data.botcheck)return;delete data.botcheck;
+  data.access_key=ACCESS_KEY;
+  data.subject='New visit request: '+data.service+' ('+data.name+')';
+  data.from_name='Wasatch Back Mobile Mechanic website';
+  btn.disabled=true;btn.textContent='Sending...';ok.textContent='Sending your request. Please keep this page open.';
   try{
    const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),90000);
    const r=await fetch(FORM_ENDPOINT,{signal:ctl.signal,method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});
    clearTimeout(tm);const j=await r.json().catch(()=>({}));
-   if(!r.ok||j.success===false||j.success==='false')throw new Error(j.message||'send failed');
+   if(!r.ok||j.success!==true)throw new Error(j.message||'send failed');
    ok.textContent='Thanks! Your request was sent. We\'ll call you soon to confirm a time and price.';
    f.reset();
   }catch(err){
