@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>H&amp;S Mobile Mechanic</title>
+<meta name="description" content="Mobile mechanic serving Park City and Heber, Utah. Diagnostics, brakes, oil changes and batteries done at your home or work. Call (435) 962-2000.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: clean, modern, confident local trade business; plain talk.
+   IDEA: a service van's door panel: bold name, phone number big, list of what we fix.
+   PICTURE: layered Wasatch mountain scene with the service van parked at a driveway.
+   COLOUR and TYPE: charcoal + white ground, steel blue support, signal red-orange accent; Archivo + Inter.
+   LAYOUT: sticky nav, hero with scene, services grid, how it works, area/hours band, booking form, footer. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1316);--ink:light-dark(#15191c,#eef1f3);--mute:light-dark(#56606a,#a3adb6);
+--panel:light-dark(#f2f5f7,#182026);--line:light-dark(#dde3e8,#26313a);
+--steel:light-dark(#2f5d7c,#7fb0d1);--deep:light-dark(#1d2a33,#0a0e11);--accent:#e8472b;--accentInk:#ffffff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,52px);font-weight:800}
+h2{font-size:clamp(28px,3.4vw,38px);font-weight:800}
+h3{font-size:20px;font-weight:600}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:10px;font:600 16px Inter,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer;white-space:nowrap}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--steel);outline-offset:2px}
+.call{background:var(--accent);color:var(--accentInk)}
+.call:hover{background:#cf3a20}
+.ghost{border-color:currentColor;color:var(--ink);background:transparent}
+.ghost:hover{background:var(--panel)}
+svg.i{width:20px;height:20px;flex:none}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 20px Archivo,sans-serif;margin-right:auto}
+.logo b{display:grid;place-items:center;width:38px;height:38px;border-radius:9px;background:var(--deep);color:#fff;font-size:15px;letter-spacing:.5px}
+:root[data-theme=dark] .logo b{background:var(--steel);color:#0f1316}
+.links{display:flex;gap:22px;flex-wrap:wrap}
+.links a{text-decoration:none;color:var(--mute);font-weight:500}
+.links a:hover{color:var(--ink)}
+nav .call{min-height:42px;padding:0 16px}
+@media(max-width:860px){.links{display:none}}
+
+/* hero */
+.hero{background:var(--panel)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero p.lead{font-size:18px;color:var(--mute);margin:18px 0 26px;max-width:34em}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:24px;color:var(--mute);font-size:15px;padding:0;list-style:none}
+.facts li{display:flex;align-items:center;gap:8px}
+.facts svg{color:var(--steel)}
+.scene{width:100%;height:auto;border-radius:18px;display:block}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.scene{order:-1}}
+
+/* services */
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px;margin-bottom:32px}
+.head p{color:var(--mute);max-width:36em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px}
+.card{border:1px solid var(--line);border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:10px;background:var(--bg)}
+.card .ic{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;background:var(--panel);color:var(--steel)}
+.card .ic svg{width:26px;height:26px}
+.card p{color:var(--mute);font-size:15px}
+.card ul{margin:0;padding-left:18px;color:var(--mute);font-size:15px}
+.price{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);font-weight:600;display:flex;justify-content:space-between;gap:8px}
+.price span{color:var(--accent);white-space:nowrap}
+
+/* how */
+.how{background:var(--deep);color:#eef1f3}
+.how .head p{color:#a9b5bf}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:28px;list-style:none;padding:0;margin:0}
+.steps li{display:flex;gap:16px}
+.steps .dot{flex:none;width:44px;height:44px;border-radius:50%;background:var(--accent);display:grid;place-items:center;color:#fff}
+.steps p{color:#a9b5bf;margin-top:6px}
+
+/* area & hours */
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px}
+.info .card h3{display:flex;align-items:center;gap:10px}
+.info .card h3 svg{color:var(--steel)}
+.towns{display:flex;flex-wrap:wrap;gap:8px}
+.towns span{background:var(--panel);border-radius:99px;padding:6px 14px;font-weight:500;font-size:15px}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:15px}
+dt{color:var(--mute)}dd{margin:0;font-weight:600;white-space:nowrap}
+.pay{display:flex;flex-wrap:wrap;gap:8px}
+.pay span{border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-weight:500;font-size:15px}
+
+/* booking */
+.book{background:var(--panel)}
+.book .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px)}
+.book .side p{color:var(--mute);margin-top:14px}
+.bigphone{display:block;margin-top:22px;font:800 clamp(28px,3.4vw,38px) Archivo,sans-serif;color:var(--accent);text-decoration:none;white-space:nowrap}
+form{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:clamp(20px,3vw,32px);display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.full{grid-column:1/-1}
+label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:14px}
+label small{font-weight:400;color:var(--mute)}
+input,select,textarea{font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;min-height:48px;width:100%}
+textarea{min-height:110px;resize:vertical}
+form .btn{justify-content:center;width:100%}
+.note{font-size:14px;color:var(--mute)}
+.ok{display:none;border-radius:10px;padding:14px;background:color-mix(in srgb,var(--steel) 14%,transparent);font-size:15px}
+.ok.show{display:block}
+@media(max-width:760px){.book .wrap{grid-template-columns:1fr}form{grid-template-columns:1fr}}
+
+footer{background:var(--deep);color:#a9b5bf;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;padding:28px max(5vw,16px)}
+footer b{color:#fff}
+
+/* phone call bar */
+.bar{display:none}
+@media(max-width:600px){.bar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:6;justify-content:center;box-shadow:0 8px 24px rgb(0 0 0/.25)}body{padding-bottom:76px}}
+@keyframes drive{from{transform:translateX(-40px);opacity:0}to{transform:none;opacity:1}}
+.van{animation:drive .9s ease-out both}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="phone" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></symbol>
+ <symbol id="pin" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></symbol>
+ <symbol id="clock" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/></symbol>
+ <symbol id="card" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M3 6h18v12H3zM3 10h18"/></symbol>
+ <symbol id="home" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/></symbol>
+ <symbol id="scan" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M7 12h3l1.5-3 2 6 1.5-3h2"/></symbol>
+ <symbol id="brake" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/><path d="M5 7.5A8.5 8.5 0 0 1 9 4"/></g></symbol>
+ <symbol id="oil" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M3 10h11l4-3 3 1-5 7H3zM6 10V7h4v3M20 14c0 1.5-1 2.5-1 2.5s-1-1-1-2.5 1-2.5 1-2.5 1 1 1 2.5z"/></symbol>
+ <symbol id="batt" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M3 8h18v11H3zM6 8V5h3v3M15 8V5h3v3M6 13h3M16.5 11.5v3M15 13h3"/></symbol>
+ <symbol id="check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+</svg>
+
+<nav>
+ <div class="wrap">
+  <a class="logo" href="#top"><b>H&amp;S</b>H&amp;S Mobile Mechanic</a>
+  <div class="links"><a href="#services">Services</a><a href="#how">How it works</a><a href="#area">Area &amp; hours</a><a href="#book">Book</a></div>
+  <a class="btn call" href="tel:+14359622000"><svg class="i"><use href="#phone"/></svg>(435) 962-2000</a>
+ </div>
+</nav>
+
+<header class="band hero" id="top">
+ <div class="wrap">
+  <div>
+   <h1>Car repair that comes to you in Park City and Heber</h1>
+   <p class="lead">Diagnostics, brakes, oil changes and batteries done in your driveway or at your work. No tow, no waiting room, no ride to arrange.</p>
+   <div class="cta">
+    <a class="btn call" href="tel:+14359622000"><svg class="i"><use href="#phone"/></svg>Call (435) 962-2000</a>
+    <a class="btn ghost" href="#book">Request a visit</a>
+   </div>
+   <ul class="facts">
+    <li><svg class="i"><use href="#clock"/></svg>9 AM to 5 PM, 7 days</li>
+    <li><svg class="i"><use href="#phone"/></svg>Emergency calls</li>
+    <li><svg class="i"><use href="#card"/></svg>Venmo, card or cash</li>
+   </ul>
+  </div>
+  <svg class="scene" viewBox="0 0 640 440" role="img" aria-label="H&amp;S service van parked in front of the Wasatch mountains">
+   <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9cc3dd"/><stop offset="1" stop-color="#e4eef4"/></linearGradient>
+    <linearGradient id="m1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6f8fa6"/><stop offset="1" stop-color="#8fa9bb"/></linearGradient>
+    <linearGradient id="m2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f6680"/><stop offset="1" stop-color="#557a92"/></linearGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dfe5ea"/></linearGradient>
+    <symbol id="pine" viewBox="0 0 20 40"><path d="M10 0L2 16h4L0 28h7v12h6V28h7l-6-12h4z" fill="#2b4a3d"/></symbol>
+    <symbol id="wheel" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#1b2126"/><circle cx="20" cy="20" r="9" fill="#9aa6ae"/><circle cx="20" cy="20" r="3" fill="#1b2126"/></symbol>
+   </defs>
+   <rect width="640" height="440" fill="url(#sky)"/>
+   <circle cx="520" cy="86" r="34" fill="#fff6dc" opacity=".9"/>
+   <path d="M0 250L90 150l60 50 90-110 80 90 70-60 90 90 80-70 80 80v230H0z" fill="url(#m1)"/>
+   <path d="M210 112l30-22 22 28-20-6-16 12z M410 140l24-20 22 22-16-4-14 10z" fill="#fff" opacity=".85"/>
+   <path d="M0 300l120-90 80 60 110-100 120 110 90-60 120 80v140H0z" fill="url(#m2)"/>
+   <path d="M310 170l22-20 26 26-18-6-14 10-8-4z" fill="#fff" opacity=".8"/>
+   <g opacity=".95">
+    <use href="#pine" x="20" y="262" width="22" height="44"/><use href="#pine" x="44" y="250" width="28" height="56"/><use href="#pine" x="74" y="268" width="20" height="40"/>
+    <use href="#pine" x="540" y="254" width="26" height="52"/><use href="#pine" x="568" y="264" width="22" height="44"/><use href="#pine" x="596" y="248" width="30" height="60"/>
+   </g>
+   <rect y="300" width="640" height="140" fill="#cfd8de"/>
+   <path d="M0 300h640v8H0z" fill="#b9c5cd"/>
+   <path d="M150 440l60-132h220l60 132z" fill="#bcc7ce"/>
+   <ellipse cx="320" cy="388" rx="200" ry="14" fill="#000" opacity=".18"/>
+   <g class="van">
+    <path d="M128 250q0-40 30-62l40-30q14-10 32-10h214q22 0 22 22v210H128z" fill="url(#body)"/>
+    <path d="M146 250q2-30 22-46l38-30q10-8 22-8h44v84z" fill="#2f5d7c"/>
+    <path d="M152 246q2-24 18-38l34-26q8-6 18-6h38v70z" fill="#8fb6d0" opacity=".55"/>
+    <rect x="128" y="300" width="338" height="12" fill="#e8472b"/>
+    <path d="M282 166h162v124H282z" fill="none" stroke="#c7d0d7" stroke-width="2"/>
+    <text x="298" y="214" font-family="Archivo,sans-serif" font-weight="800" font-size="34" fill="#15191c">H&amp;S</text>
+    <text x="298" y="240" font-family="Inter,sans-serif" font-weight="600" font-size="15" fill="#2f5d7c">Mobile Mechanic</text>
+    <text x="298" y="270" font-family="Archivo,sans-serif" font-weight="800" font-size="17" fill="#e8472b">(435) 962-2000</text>
+    <rect x="124" y="320" width="18" height="16" rx="3" fill="#ffe8a8"/>
+    <rect x="124" y="340" width="346" height="22" rx="6" fill="#2a3238"/>
+    <use href="#wheel" x="168" y="326" width="64" height="64"/>
+    <use href="#wheel" x="372" y="326" width="64" height="64"/>
+   </g>
+  </svg>
+ </div>
+</header>
+
+<section class="band" id="services">
+ <div class="wrap">
+  <div class="head"><h2>What we fix on site</h2><p>Every visit starts with a clear quote before any work begins. Prices below are being finalized, so call for today's price.</p></div>
+  <div class="grid" id="svc"></div>
+ </div>
+</section>
+
+<section class="band how" id="how">
+ <div class="wrap">
+  <div class="head"><h2>How it works</h2><p>Three steps from a problem car to driving again, without leaving home.</p></div>
+  <ol class="steps">
+   <li><span class="dot"><svg class="i"><use href="#phone"/></svg></span><div><h3>Call or request a visit</h3><p>Tell us your vehicle, what's going on, and where it's parked.</p></div></li>
+   <li><span class="dot"><svg class="i"><use href="#check"/></svg></span><div><h3>Get a clear quote</h3><p>We confirm the price and a time that works for you before we roll out.</p></div></li>
+   <li><span class="dot"><svg class="i"><use href="#home"/></svg></span><div><h3>We fix it where it sits</h3><p>The work gets done at your home or job, and you pay by Venmo, card or cash.</p></div></li>
+  </ol>
+ </div>
+</section>
+
+<section class="band" id="area">
+ <div class="wrap">
+  <div class="head"><h2>Service area and hours</h2></div>
+  <div class="info">
+   <div class="card">
+    <h3><svg class="i"><use href="#pin"/></svg>Where we go</h3>
+    <div class="towns"><span>Park City</span><span>Heber City</span></div>
+    <p>Just outside these areas? Call and ask, we may still be able to come to you.</p>
+   </div>
+   <div class="card">
+    <h3><svg class="i"><use href="#clock"/></svg>Hours</h3>
+    <dl><dt>Monday to Friday</dt><dd>9 AM to 5 PM</dd><dt>Saturday and Sunday</dt><dd>9 AM to 5 PM</dd><dt>Emergencies</dt><dd>Call anytime</dd></dl>
+   </div>
+   <div class="card">
+    <h3><svg class="i"><use href="#card"/></svg>Payment</h3>
+    <div class="pay"><span>Venmo</span><span>Credit card</span><span>Cash</span></div>
+    <p>Payment is due when the job is done.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band book" id="book">
+ <div class="wrap">
+  <div class="side">
+   <h2>Request a visit</h2>
+   <p>Send a few details and we'll call you back to confirm a time and price. Need help right now? Call instead.</p>
+   <a class="bigphone" href="tel:+14359622000">(435) 962-2000</a>
+  </div>
+  <form id="f" novalidate>
+   <label>Your name<input id="name" name="name" autocomplete="name" required></label>
+   <label>Phone<input id="tel" name="phone" type="tel" autocomplete="tel" required></label>
+   <label>Vehicle <small>Year, make and model</small><input id="veh" name="vehicle" placeholder="2016 Subaru Outback" required></label>
+   <label>Service<select id="svcSel" name="service"></select></label>
+   <label class="full">Where is the vehicle? <small>Address or neighborhood</small><input id="loc" name="location" autocomplete="street-address" required></label>
+   <label>Preferred day<input id="day" name="date" type="date"></label>
+   <label>Preferred time<select id="time" name="time"><option>Morning (9 to 12)</option><option>Afternoon (12 to 5)</option><option>Any time</option></select></label>
+   <label class="full">What's going on? <small>Optional</small><textarea id="msg" name="message" placeholder="Squealing when I brake, started last week."></textarea></label>
+   <div class="full"><button class="btn call" type="submit">Send request</button></div>
+   <p class="ok full" id="ok" role="status" aria-live="polite"></p>
+   <p class="note full">We only use your details to contact you about this visit.</p>
+  </form>
+ </div>
+</section>
+
+<footer>
+ <div class="wrap">
+  <span><b>H&amp;S Mobile Mechanic Service</b> · Park City and Heber, Utah</span>
+  <span>(435) 962-2000 · Open 9 AM to 5 PM, 7 days</span>
+ </div>
+</footer>
+
+<a class="btn call bar" href="tel:+14359622000"><svg class="i"><use href="#phone"/></svg>Call (435) 962-2000</a>
+
+<script>
+{
+ const services=[
+  {ic:'scan',t:'Diagnostics',d:'Check engine light, warning lights, rough running or strange noises. We read the codes and find the real cause.',l:['Computer code scan','Clear explanation of the fix']},
+  {ic:'brake',t:'Brakes',d:'Squealing, grinding or a soft pedal. Pads and rotors replaced in your driveway.',l:['Pads and rotors','Brake inspection']},
+  {ic:'oil',t:'Oil changes',d:'Fresh oil and filter without the trip to the shop, at home or while you work.',l:['Conventional or synthetic','Fluid top-off check']},
+  {ic:'batt',t:'Batteries',d:"Car won't start? We test the battery and charging system and replace the battery on the spot.",l:['Battery and charging test','Replacement and install']}
+ ];
+ document.getElementById('svc').innerHTML=services.map(s=>`<article class="card"><span class="ic"><svg><use href="#${s.ic}"/></svg></span><h3>${s.t}</h3><p>${s.d}</p><ul>${s.l.map(x=>`<li>${x}</li>`).join('')}</ul><div class="price">Price<span>Call for a quote</span></div></article>`).join('');
+ document.getElementById('svcSel').innerHTML=[...services.map(s=>s.t),'Something else / not sure'].map(t=>`<option>${t}</option>`).join('');
+
+ const day=document.getElementById('day');
+ const n=new Date(),pad=v=>String(v).padStart(2,'0');
+ day.min=`${n.getFullYear()}-${pad(n.getMonth()+1)}-${pad(n.getDate())}`;
+
+ const f=document.getElementById('f'),ok=document.getElementById('ok');
+ f.addEventListener('submit',e=>{
+  e.preventDefault();
+  const missing=[...f.querySelectorAll('[required]')].filter(i=>!i.value.trim());
+  f.querySelectorAll('[required]').forEach(i=>i.setAttribute('aria-invalid',missing.includes(i)));
+  ok.classList.add('show');
+  if(missing.length){ok.textContent='Please fill in your name, phone, vehicle and location.';missing[0].focus();return}
+  // FORM_ENDPOINT: set this once the business Gmail exists (e.g. a Formspree form URL).
+  ok.textContent='Preview only: this form is not connected to an inbox yet, so nothing was sent. Please call (435) 962-2000.';
+ });
+}
+</script>
+</body>
+</html>
